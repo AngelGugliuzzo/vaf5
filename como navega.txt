@@ -1,0 +1,138 @@
+1) arrancamos por el index.
+--------------------------
+
+Dentro del index, estan  las lineas:
+
+<?php
+  require_once "utils/db_connection.php";  ----->estos require_once hacen la coneccion con la base de datos    
+  require_once "utils/funciones.php";  ---------> llama a las funciones donde estan los selects que selecciona 
+                                                  los datos del menu.
+  $personajes  = personajes($conn);    ---------> aca, llamamos a la funcion personajes, que esta en a carpeta 
+                                                 utils/funciones, y le asignamos el valor a la variable $personajes.
+                                                 en la funcion personajes($conn) esta el select de la tabla personajes
+?>                                               que selecciona los personajes de la tabla.
+
+<?php require "partials/header.php" ?> --------> el require, llama a la carpeta partials/header.php y al archivo header.hp
+
+En el index, van de las lineas 3 al 9
+
+require_once "utils/funciones.php";------>require_once se usa para llamar bases de datos.
+<?php require "partials/header.php" ?> --------> require  se usa para llamar archivos.php.
+
+
+
+
+
+2) dentro del header
+--------------------
+de las lineas 1 a la 4 llamamos a las bases de datos
+
+ <?php
+  require_once "utils/db_connection.php";
+  require_once "utils/funciones.php";
+  $menu  = menu($conn);------>la tabla menu tiene todos los items del menu, 
+                              y el select llega como un array de la funcion menu, y se le asigna a a variable $menu
+                              o sea que la variable $menu es un array con los items del menu. 
+
+                              Cada tabla de la base, va a tener el nombre de un item del navbar, asi cada vez que 
+                              llamamos a un item del menu, llamamos a una tabla directamente, y nos trae os datos 
+                              seleccionados de cada item.
+
+                              Para mostrar a las paginas, tambien armamos los archivos.php, con el nombre 
+                              de los items, por ejemplo peliculas.php
+
+?>
+
+1) Por ejemplo, en la navbar tenemos personajes,que  sale de la tabla menu.
+2) Picamos el item personajes de la navbar, y
+3) llamamos directamente a la tabla personajes, haciendo un select, 
+4) LA pagina se llama como el item, pr ejemplo peliculas.php y ponemos el valor del registro en la pantalla,
+llamando a su funcion con su tabla. 
+
+
+de las lieas 34 a la 70 del header se encuentra este codigo:
+
+a partir de la linea 34 del header,comienza la clase navbar
+                                                     ------   
+
+<nav class="navbar navbar-expand-lg"  style="background-color: #58A0C8 ;"> 
+
+   <!-- <nav class="navbar navbar-expand-lg bg-body-tertiary" style="background-color: #58A0C8 ;"> este es el color cambiar-->
+      <div class="container-fluid">
+
+        <!-- <a class="navbar-brand" href="#"> volver al futuro </a>-->
+
+        <a class="navbar-brand"><img src="img/peliculas/logovaf1.jpg" class="d-block w-100" alt="..."> </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+
+            <?php foreach ($menu as $m) { ?>------> menu viene como array, se recorre con foreach
+            -------------------------------
+              <li class="nav-item">
+
+                <a class="nav-link active" aria-current="page" href="<?=$m['items'] ?>.php?    categoria=<?=  $m['items'] ?>">   <?=     $m['items'] ?>    </a>
+                                                               ----------------------------    ---------------------------------         ------------
+                                                               este es el nombre del            a categoria le damos el valor           pone el nombre e a navbar, ej. peliculas 
+                                                               archivo.php aca se muestra       del array $m['items'], se concatena 
+                                                               en la pagina, ej. peliculas.php  en el navegador con el archivo para
+                                                                                                poder navegar.
+                                                                    
+
+              </li>
+            <?php  }  ?>
+
+          </ul>
+
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="buscar" aria-label="Buscar" />
+            <button class="btn btn-outline-success" type="submit">buscar</button>
+
+
+          </form>
+        </div>
+      </div>
+    </nav>
+
+
+
+
+
+
+    3) dentro del index
+    --------------------
+
+<?php
+  require_once "utils/db_connection.php";  
+  require_once "utils/funciones.php";
+  $personajes  = personajes($conn);     
+?>    
+
+  de las lineas 33 a 35 se forma la navegacion
+
+
+<h2 class="featurette-heading">PERSONAJE N° <?= $i; ?></h2>
+        <p class="lead"><?= ($p['nombre_personaje']) ?></p>
+                        ---------------------------
+                        aca ponemos el nombre de personaje   
+
+        <a href="personajes.php?categoria=personajes" class="btn btn-primary">IR A PERSONAJES</a>
+           -----------------------------------------
+           se concatena a pagina con el navegador, pasando por la variable categoria.
+
+
+
+
+ git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/AngelGugliuzzo/vaf52.git
+git push -u origin main

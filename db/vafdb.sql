@@ -27,7 +27,7 @@ INSERT INTO peliculas (id, nombre_pelicula, nombre_director, foto_peli, sinapsis
 
 (3, 'volver al futuro 3','Robert Semekis', 'vaf3_afiche.jpg','protagonista pincipal, ayudante del doctor Emmet Brown diseñador del auto que viaja por el tiempo, y debe lograr que se besen sus padres en el baile escolar, distanciados por un error de suyo, para que puedan nacer sus hermanos y el.' );
 
-CREATE TABLE protagonistas (
+CREATE TABLE personajes (
     id INT(11) NOT NULL AUTO_INCREMENT,
     nombre_actor VARCHAR(255) NOT NULL,
     nombre_personaje varchar(255) not null,
@@ -45,7 +45,7 @@ CREATE TABLE protagonistas (
  
  CREATE TABLE creditos (
     id int(11) NOT NULL AUTO_INCREMENT,
-    nombre_equipo VARCHAR(255) NOT NULL,
+    nombre_equipo  VARCHAR(255) NOT NULL,
     nombre_desarrollador VARCHAR(255),
     fecha_nacimiento VARCHAR(255),
     dir_mail VARCHAR(255),
@@ -58,8 +58,24 @@ CREATE TABLE protagonistas (
  (2, 'RETROGAMERS', 'Claudia Rios','31-1-1991','claudia@algo','leia.webp'),
  (3, 'RETROGAMERS', 'Angel Gugliuzzo','17-11-1970','angelgugliuzzo@gmail.com','andor.webp');
 
- 
- 
+
+
+
+ CREATE TABLE vehiculos (
+    id int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY (id),
+    foto VARCHAR(255),
+     PRIMARY KEY (id));
+
+ INSERT INTO vehiculos (id, foto) VALUES
+ (1, 'coche1.jpg'),
+ (2, 'coche2.jpg'),
+ (3, 'vaf_auto1.jpg'),
+ (4, 'vaf_auto2.jpg'),
+ (5, 'vaf_auto3.jpg'),
+ (6, 'vaf_auto1.jpg');
+
+
+
  CREATE TABLE menu (
     id int(11) not NULL AUTO_INCREMENT,
     items VARCHAR(255),
@@ -67,10 +83,10 @@ CREATE TABLE protagonistas (
  );
 
  INSERT INTO menu (id,items) VALUES
- (1,'INICIO'),
- (2,'PELICULAS'),
- (3,'PERSONAJES'),
- (4,'VEHICULOS'),
- (5,'LINEAS TEMPORALES'),
- (6, 'CREDITOS');
+ (1,'inicio'),
+ (2,'peliculas'),
+ (3,'personajes'),
+ (4,'vehiculos'),
+ (5,'lineas-temporales'),
+ (6, 'creditos');
 

@@ -25,7 +25,9 @@ echo "<pre>";*/
     <div class="container">
         <div class="row">
             <?php foreach ($categorias as $c) { ?>
-                <div class="col-4 mt-4 mb-4">  <!--bootstrap trbabaja en 4x3-->
+
+                <!--<div class="text-white col-4 mt-4 mb-4">-->
+                <div class="text-white col-4 mt-4 mb-4">  <!--bootstrap trbabaja en 4x3-->
 
                     <div class= style="width: 18rem;"><!--ancho 18rem-->
                     <img height="400px" src="img/<?=$tabla?>/<?= $c['ruta_imagen']?>" class="card-img-top" alt="<?=$c['nombre_personaje']?>">
@@ -56,9 +58,3 @@ echo "<pre>";*/
 
 
 
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/AngelGugliuzzo/vaf5.git
-git push -u origin main

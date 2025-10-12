@@ -15,11 +15,17 @@ echo"<pre>";
 echo "<pre>";
 
 
+//echo "<pre>";
+ // var_dump($menu);
+  //echo "<pre>";
+
+
 ?>
 
 <?php require "partials/header.php" ?>
 
 <?php require "partials/footer.php" ?>
+
 
 
 ?>

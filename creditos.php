@@ -33,7 +33,7 @@ $tabla = $_GET["categoria"] ? $_GET["categoria"] : FALSE;
     <?php } ?>
     </div>
     <?php require "partials/boton_navegacion.php"?>
-
+    <?php require "partials/footer.php" ?>
 
    
   

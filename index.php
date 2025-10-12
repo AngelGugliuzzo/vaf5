@@ -25,8 +25,8 @@ foreach ($personajes as $p):
 
   <main class="container">
     
-
-    <div class="row featurette d-flex align-items-center my-5 border-bottom pb-4">
+<!--poner text-white antes de row feat....-->
+    <div class=" text-white row featurette d-flex align-items-center my-5 border-bottom pb-4">
 
       <div class="col-md-6 <?= $clase_orden_texto; ?>">
 

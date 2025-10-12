@@ -32,9 +32,9 @@ foreach ($personajes as $p):
     <div class="row featurette d-flex align-items-center my-5 border-bottom pb-4">
 
       <div class="col-md-6 <?= $clase_orden_texto; ?>">
-
+<!-- en la p, en el b, poener entre los<b class="text-white">-->
         <h2 class="featurette-heading">PELICULA N° <?= $i; ?></h2>
-        <p class="lead"><b><?= ($p['nombre_pelicula']) ?></b></p>
+        <p class="lead"><b class="text-white"><?= ($p['nombre_pelicula']) ?></b></p>
         <a href="#" class="btn btn-primary">Más detalles</a>
 
       </div>
