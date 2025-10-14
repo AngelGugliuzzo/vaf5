@@ -1,75 +1,57 @@
 <?php
-  require_once "utils/db_connection.php"; 
-  require_once "utils/funciones.php";
-  //$personajes  = personajes($conn);
-  $tabla = $_GET["categoria"] ? $_GET["categoria"] : FALSE;
+require_once "utils/db_connection.php";
+require_once "utils/funciones.php";
 
-//var_dump($tabla)
+$tabla = $_GET["categoria"] ? $_GET["categoria"]  : FALSE;
 
-$personajes = listar_todo($conn, $tabla);
+$id = $_GET["id"] ? $_GET["id"] : FALSE;
+
+ 
+
+$peliculas = categoria_particular($conn, $tabla, $id);
+
+
+/* echo "<pre>";
+    var_dump($personaje);
+echo "</pre>"; */
+
+//insert into(id, nombre_pelicula, nombre_escritor, nombre_director, duracion, fecha, sinapsis_peli, foto_peli) VALUES
 
 ?>
 
-<?php require "partials/header.php" ?>
+
+<?php require "partials/header.php"   ?>
+
+<main class="container">
+
+    <?php foreach ($peliculas as $p) {  ?>
+        <div class="card mb-3 mt-5 mx-auto" style="max-width: 1000px;">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="img/peliculas/<?= $p['ruta_imagen'] ?>" class="img-fluid rounded-start" alt="<?= $p['foto_peli'] ?>">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title"><?= $p['nombre_pelicula'] ?></h5>
+                        <p class="card-text"><b>Nombre del Escritor : </b> <?= $p['nombre_escritor'] ?></p>
+                        <p class="card-text"> <b>Duración : </b>  <?= $p['duracion'] ?></p>
+                        <p class="card-text"><b>Año de Estreno : <b><?= $p['fecha'] ?></p>
+                        <p class="card-text"><b>Director : <b><?= $p['nombre_director'] ?></p>
+                        <p class="card-text"><b>Resumen : <b><?= $p['sinapsis_peli'] ?></p>
+
+                        
+                       <!-- <a href="index.php" class="btn btn-warning">Volver</a>-->
+                         <a href="peliculas2.php?categoria=peliculas" class="btn btn-warning">Volver</a>
+<!--(id, nombre_pelicula, nombre_escritor, nombre_director, duracion, fecha, sinapsis_peli, foto_peli)-->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    <?php }   ?>
 
 
-<!--<img src="img/peliculas2/vafafiches2.png" class="d-block w-100" alt="...">-->
-<h1 class="mt-2 text-center"><?=$tabla?></h1>
+</main>
 
-<?php
-$i = 0;       // Contador para controlar la alternancia
-foreach ($personajes as $p):
-  $i++;
-  // Si $i es impar (1, 3, 5...), el texto va primero
-  $clase_orden_texto = ($i % 2 != 0) ? 'order-md-2' : 'order-md-2';
-  // Si $i es par (2, 4, 6...), el texto va segundo, la imagen va primera (por defecto)
-  $clase_orden_imagen = ($i % 2 != 0) ? 'order-md-1' : 'order-md-1';
-?>
-
-  <main class="container">
-    
-
-    <div class="row featurette d-flex align-items-center my-5 border-bottom pb-4">
-
-      <div class="col-md-6 <?= $clase_orden_texto; ?>">
-<!-- en la p, en el b, poener entre los<b class="text-white">-->
-        <h2 class="featurette-heading">PELICULA N° <?= $i; ?></h2>
-        <p class="lead"><b class="text-white"><?= ($p['nombre_pelicula']) ?></b></p>
-        <a href="#" class="btn btn-primary">Más detalles</a>
-
-      </div>
-
-      <div class="col-md-6 <?= $clase_orden_imagen; ?>">
-        <img class="img-fluid rounded shadow-lg"
-          src="img/peliculas/<?= $p['foto_peli'] ?>"
-          alt="<?=($p['foto_peli'])?>"
-          style="object-fit: cover; height: 250px; width:300px;">
-      </div>
-
-     
-    </div>
-  </main>
-<?php endforeach; ?>
-
-
-<!--<a href="index.php" class="btn btn-primary ms-auto">RETORNAR AL INICIO</a>-->
-
-<!--<div class="d-flex">
-       <a href="index.php" class="btn btn-primary ms-auto">RETORNAR AL INICIO</a>
-</div>-->
 <?php require "partials/boton_navegacion.php"?>
-
-<?php require "partials/footer.php" ?>
-
-
-
-
-
-
-
-
-
-
-
-
-
+<?php require "partials/footer.php"?>

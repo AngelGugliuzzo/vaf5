@@ -1,57 +1,48 @@
-<?php
+ 
+ <?php
 require_once "utils/db_connection.php";
 require_once "utils/funciones.php";
+$tabla = $_GET["categoria"] ? $_GET["categoria"]  : FALSE;
+$id = $_GET["id"] ? $_GET["id"] : FALSE;
+$vehiculos= categoria_particular($conn, $tabla, $id);
 
-//cqapturar lo que viene por url, con la supervariable $_get
 
-$tabla = $_GET["categoria"] ? $_GET["categoria"] : FALSE;
+/* echo "<pre>";
+    var_dump($personaje);
+echo "</pre>"; */
 
-//var_dump($tabla)
 
-$categorias = listar_todo($conn, $tabla);
-
-/*echo "<pre>";
-var_dump($categorias); 
-echo "<pre>";*/
+//INSERT INTO vehiculos (id, nombre, descripcion, fuente_poder, destino, ruta_imagen) VALUES
 ?>
 
-<?php require "partials/header.php" ?>
+<?php require "partials/header.php"   ?>
 
-<main>
-    <!--bootstrap trbabaja en 4x3creamos preview para cada tabla, porque todas tienen  el nombre nombre en la tabla, -->
-    <h1 class="text-center" >  <?=$tabla?></h1>
+<main class="container">
 
-    <p></p>
-
-
-    <div class="container">
-        <div class="row">
-            <?php foreach ($categorias as $c) { ?>
-                <div class="col-4 mt-4 mb-4">  <!--bootstrap trbabaja en 4x3-->
-
-                    <div class= style="width: 18rem;"><!--ancho 18rem-->
-                    <img height="400px" src="img/<?=$tabla?>/<?= $c['foto']?>" class="card-img-top" alt="DeLorean">
-                    <div class="card-body">
-
-
-                  
-
-                   <!-- <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>-->
-                    <a href="<?=$tabla ?>.php?categoria=<?=$tabla ?>&id=<?= $c['id'] ?>" class="btn btn-warning">ver mas</a>
-  </div>
-</div>
-
+    <?php foreach ($vehiculos as $p) {  ?>
+        <div class="card mb-3 mt-5 mx-auto" style="max-width: 1000px;">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="img/vehiculos/<?= $p['ruta_imagen'] ?>" class="img-fluid rounded-start" alt="<?= $p['ruta_imagen'] ?>">
                 </div>
-            <?php } ?>
-
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title"><b>Nombre del Vehículo : </b><?= $p['nombre'] ?></h5>
+                        <p class="card-text"><b>Descripción del Vehículo : </b> <?= $p['descripcion'] ?></p>
+                        <p class="card-text"> <b>Fuente de Poder del Vehículo : </b>  <?= $p['fuente_poder'] ?></p>
+                        <p class="card-text"><b>Destino del Vehículo : <b><?=$p['destino'] ?></p>
+                        
+                       <!-- <a href="index.php" class="btn btn-warning">Volver</a>-->
+                         <a href="vehiculos2.php?categoria=vehiculos" class="btn btn-warning">VOLVER</a>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
+    <?php }   ?>
 
 
 </main>
 
 <?php require "partials/boton_navegacion.php"?>
-
-<?php require "partials/footer.php" ?>
-
+<?php require "partials/footer.php"?>
 

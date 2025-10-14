@@ -32,7 +32,7 @@ foreach ($personajes as $p):
 
         <h2 class="featurette-heading">PERSONAJE N° <?= $i; ?></h2>
         <p class="lead"><?= ($p['nombre_personaje']) ?></p>
-        <a href="personajes.php?categoria=personajes" class="btn btn-primary">IR A PERSONAJES</a>
+        <a href="personajes2.php?categoria=personajes" class="btn btn-primary">IR A PERSONAJES</a>
 
       </div>
 
